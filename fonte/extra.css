@@ -155,3 +155,19 @@ button.chip-link{background:transparent;cursor:pointer;font-family:var(--f-mono)
 .ln-termo .ln-head{width:12px;height:12px;border-radius:50%;background:var(--lane);transform:translate(-50%,-50%)}
 .ln-termo .ln-src{width:18px;height:18px;border-radius:50%;background:var(--lane);left:-20px;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
 :root.th-sem1 .plate-inner, .th-sem1 .plate .plate-inner{padding-bottom:50px}
+
+/* Pegadinha em lista (de onde vem cada alternativa errada) */
+.erros{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+/* Para aprofundar (opcional, recolhido) */
+.deep{border:1.5px dashed var(--sign);border-radius:10px;padding:0 16px;font-size:16px}
+.deep summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;padding:12px 0}
+.deep summary::-webkit-details-marker{display:none}
+.deep summary b.lbl{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px;color:var(--sign)}
+.deep summary .chev{margin-left:auto;font-family:var(--f-mono);color:var(--muted);transition:transform .2s}
+.deep[open] summary .chev{transform:rotate(90deg)}
+.deep-body{padding:0 0 14px}
+.deep-body p{margin:8px 0}
+/* Quadro "Note e adote" (formato FUVEST) */
+.nota{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.95em;line-height:1.6}
+.nota b{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:360px){.steps .eq,.deep-body .eq{font-size:15.5px;padding:10px 10px}}

@@ -51,10 +51,11 @@ const SITE = {
       id: 'semestre1', ico: 'ΔT', nome: 'Tópicos do 1º semestre', cls: 'th-sem1', estilo: 'termometro',
       resumo: 'Revisão de conteúdos do 1º semestre: dilatação térmica, calorimetria e comportamento térmico dos gases.',
       listas: [
-        { id: 'dilatacao', key: 'cib2-sem1-dilatacao-v1', num: 7, breve: true,
+        { id: 'dilatacao', key: 'cib2-sem1-dilatacao-v1', num: 7,
           titulo: 'Dilatação térmica',
-          resumo: 'Dilatação de sólidos e líquidos e suas aplicações.',
-          intro: '', tools: [], Q: [] },
+          resumo: 'Dilatação linear, superficial e volumétrica, lâmina bimetálica, juntas e dilatação anômala da água.',
+          intro: '',
+          tools: TOOLS7, Q: QL7 },
         { id: 'calorimetria', key: 'cib2-sem1-calorimetria-v1', num: 8, breve: true,
           titulo: 'Calorimetria',
           resumo: 'Calor sensível, calor latente e trocas de calor.',
@@ -389,6 +390,7 @@ function renderQuestion(i){
       </ol>
       <div class="answer"><span class="letter">${L[q.ans]}</span><span>Resposta: alternativa ${L[q.ans]} (${q.opts[q.ans]})</span></div>
       ${q.alt ? `<div class="alt"><b class="lbl">Outro jeito de pensar</b>${q.alt}</div>` : ''}
+      ${q.deep ? `<details class="deep"><summary><span><b class="lbl">Para aprofundar</b>${q.deep[0]}</span><span class="chev">›</span></summary><div class="deep-body">${q.deep[1]}</div></details>` : ''}
       ${q.warn ? `<div class="warn"><b class="lbl">Cuidado com a pegadinha</b>${q.warn}</div>` : ''}
     </section>` : '';
   const showHint = st.hints[i] && !done;
