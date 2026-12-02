@@ -145,3 +145,13 @@ button.chip-link{background:transparent;cursor:pointer;font-family:var(--f-mono)
 .rs sub{font-size:.75em}
 @media (min-width:640px){.rs-lista{columns:2;column-gap:28px}}
 @media (max-width:360px){.formsec .fxbox{font-size:15px}.formsec .tool.tool-extra .fxbox{font-size:14.5px}}
+/* ===== Tópicos do 1º semestre: azul do CIB com acento quente (termômetro) ===== */
+.th-sem1, :root.th-sem1{--sign:#1D3F7A;--lane:#FF6B4A;--road:#0F1D38;--road-ink:#EEF2FA;--lvb-line:#FF6B4A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]).th-sem1, :root:not([data-theme="light"]) .th-sem1{--sign:#2F5BA8;--lane:#FF8466;--road:#08101F}}
+:root[data-theme="dark"].th-sem1, :root[data-theme="dark"] .th-sem1{--sign:#2F5BA8;--lane:#FF8466;--road:#08101F}
+.th-sem1 .plate-deco{opacity:.6}
+.ln-termo .ln-base line{stroke-width:12;stroke-linecap:round;opacity:.22;stroke-dasharray:none}
+.ln-termo .ln-fill line{stroke:var(--lane);stroke-width:8;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ln-termo .ln-head{width:12px;height:12px;border-radius:50%;background:var(--lane);transform:translate(-50%,-50%)}
+.ln-termo .ln-src{width:18px;height:18px;border-radius:50%;background:var(--lane);left:-20px;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+:root.th-sem1 .plate-inner, .th-sem1 .plate .plate-inner{padding-bottom:50px}

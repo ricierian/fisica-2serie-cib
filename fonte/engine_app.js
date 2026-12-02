@@ -46,6 +46,20 @@ const SITE = {
           intro: 'Habilidade H3 da próxima somativa.',
           tools: TOOLS6, Q: QL6 }
       ]
+    },
+    {
+      id: 'semestre1', ico: 'ΔT', nome: 'Tópicos do 1º semestre', cls: 'th-sem1', estilo: 'termometro',
+      resumo: 'Revisão de conteúdos do 1º semestre: calorimetria e comportamento térmico dos gases.',
+      listas: [
+        { id: 'calorimetria', key: 'cib2-sem1-calorimetria-v1', num: 7, breve: true,
+          titulo: 'Calorimetria',
+          resumo: 'Calor sensível, calor latente e trocas de calor.',
+          intro: '', tools: [], Q: [] },
+        { id: 'gases', key: 'cib2-sem1-gases-v1', num: 8, breve: true,
+          titulo: 'Comportamento térmico dos gases',
+          resumo: 'Transformações gasosas e equação geral dos gases.',
+          intro: '', tools: [], Q: [] }
+      ]
     }
   ]
 };
@@ -127,6 +141,10 @@ function decoTema(e){
     let d = 'M0 40'; for (let x = 0; x <= 220; x += 4) d += ` L${x} ${(40 - 14 * Math.sin(2 * Math.PI * x / 55)).toFixed(1)}`;
     return `<svg viewBox="0 0 220 80" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3"/><path d="${d}" transform="translate(0 22)" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/></svg>`;
   }
+  if (e === 'termometro'){
+    let riscos = ''; for (let k = 0; k < 6; k++) riscos += `<line x1="${86 + k * 16}" y1="22" x2="${86 + k * 16}" y2="${k % 2 ? 28 : 31}" stroke="currentColor" stroke-width="2"/>`;
+    return `<svg viewBox="0 0 220 80" aria-hidden="true"><rect x="40" y="30" width="150" height="20" rx="10" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="40" cy="40" r="18" fill="#FF6B4A" stroke="currentColor" stroke-width="3"/><rect x="50" y="35" width="90" height="10" rx="5" fill="#FF6B4A"/>${riscos}</svg>`;
+  }
   if (e === 'raio'){
     const cores = ['#FF5A4F','#FF9F40','#FFE24D','#55D17A','#4FA3FF','#8B6CFF'];
     return `<svg viewBox="0 0 220 80" aria-hidden="true"><line x1="0" y1="52" x2="104" y2="40" stroke="#FFFFFF" stroke-width="3"/><polygon points="96,70 128,14 160,70" fill="none" stroke="currentColor" stroke-width="2.5"/>${cores.map((c, i) => `<line x1="140" y1="44" x2="220" y2="${30 + i * 8}" stroke="${c}" stroke-width="2.5"/>`).join('')}</svg>`;
@@ -141,6 +159,12 @@ function trilha(n){
     return `<div class="lane2 ln-onda" id="lane" data-estilo="onda">
       <svg class="ln-base" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="15" x2="1000" y2="15"/></svg>
       <svg class="ln-fill" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>
+      <span class="ln-src" aria-hidden="true"></span><span class="ln-head" aria-hidden="true"></span></div>`;
+  }
+  if (e === 'termometro'){
+    return `<div class="lane2 ln-termo" id="lane" data-estilo="termometro">
+      <svg class="ln-base" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="15" x2="1000" y2="15"/></svg>
+      <svg class="ln-fill" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="15" x2="1000" y2="15"/></svg>
       <span class="ln-src" aria-hidden="true"></span><span class="ln-head" aria-hidden="true"></span></div>`;
   }
   if (e === 'raio'){
@@ -216,6 +240,11 @@ function openTema(ti){
       ${T.listas.map((l, i) => {
         const s = stats(l);
         const prog = s.n ? `<span class="chip ${s.n === s.total ? 'ok' : ''}">${s.n === s.total ? `Feita · ${s.c}/${s.total} certas` : `${s.n}/${s.total} respondidas`}</span>` : '';
+        if (l.breve) return `<button class="tile" data-lista="${i}">
+          <span class="ico lane">L${l.num}</span>
+          <span><span class="tt">Lista ${l.num} · ${l.titulo}</span><span class="ds">${l.resumo}</span>
+            <span class="meta"><span class="chip">em breve</span></span></span>
+          <span class="go">→</span></button>`;
         return `<button class="tile" data-lista="${i}">
           <span class="ico lane">L${l.num}</span>
           <span><span class="tt">Lista ${l.num} · ${l.titulo}</span><span class="ds">${l.resumo}</span>
@@ -229,7 +258,18 @@ function openTema(ti){
 /* ===== Nível 3: lista interativa ===== */
 function openLista(li){
   contarTempo();
-  LI = T.listas[li]; st = load(LI.key); st.cur = -1; tMarca = Date.now(); tInter = Date.now();
+  LI = T.listas[li];
+  if (LI.breve){
+    tMarca = null;
+    plate(`Física · ${SITE.turma} · ${T.nome}`, `Lista ${LI.num}`, LI.titulo);
+    crumbs([{ label:'Início', nav:'home' }, { label:T.nome, nav:'tema' }, { label:`Lista ${LI.num}` }]);
+    $('view').innerHTML = `<section class="card intro"><p class="sect-label">Em breve</p>
+      <p>As questões desta lista estão sendo preparadas e vão aparecer aqui, neste mesmo endereço. Guarde o link e volte em breve.</p>
+      <p class="note">Enquanto isso, as outras listas do app já estão disponíveis.</p>
+      <div class="row"><button class="btn" data-nav="tema">Ver as listas do tema</button><button class="btn ghost" data-nav="home">Início</button></div></section>`;
+    toTop(); return;
+  }
+  st = load(LI.key); st.cur = -1; tMarca = Date.now(); tInter = Date.now();
   plate(`Física · ${SITE.turma} · ${T.nome}`, `Lista ${LI.num}`, LI.titulo);
   crumbs([{ label:'Início', nav:'home' }, { label:T.nome, nav:'tema' }, { label:`Lista ${LI.num}` }]);
   $('view').innerHTML = `

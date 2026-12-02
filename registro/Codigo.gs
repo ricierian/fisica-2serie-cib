@@ -36,7 +36,9 @@ const LISTAS = [
   ['Ondas', 'Lista 3'],
   ['Óptica geométrica', 'Lista 4'],
   ['Óptica geométrica', 'Lista 5'],
-  ['Óptica geométrica', 'Lista 6']
+  ['Óptica geométrica', 'Lista 6'],
+  ['Tópicos do 1º semestre', 'Lista 7'],
+  ['Tópicos do 1º semestre', 'Lista 8']
 ];
 const LINHAS = 80; // linhas preparadas por turma
 
