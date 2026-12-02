@@ -61,10 +61,11 @@ const SITE = {
           resumo: 'Calor sensível e latente, capacidade térmica, curvas de aquecimento, equilíbrio térmico e propagação do calor.',
           intro: '',
           tools: TOOLS8, Q: QL8 },
-        { id: 'gases', key: 'cib2-sem1-gases-v1', num: 9, breve: true,
+        { id: 'gases', key: 'cib2-sem1-gases-v1', num: 9,
           titulo: 'Comportamento térmico dos gases',
-          resumo: 'Transformações gasosas e equação geral dos gases.',
-          intro: '', tools: [], Q: [] }
+          resumo: 'Modelo cinético, temperatura absoluta, transformações isotérmica, isobárica e isocórica, equação geral e diagramas.',
+          intro: '',
+          tools: TOOLS9, Q: QL9 }
       ]
     }
   ]
