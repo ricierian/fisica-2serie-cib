@@ -170,8 +170,8 @@ const QL7 = [
   deep:['A inclinação da reta vale L<sub>0</sub> · α', `<p>A relação ΔL = L<sub>0</sub> · α · ΔT tem a forma y = k · x: por isso o gráfico de ΔL em função de ΔT é uma reta que passa pela origem, e a inclinação dela é k = L<sub>0</sub> · α.</p>
     <div class="eq">k<sub>B</sub> = ${f('0,9 mm','50 °C')}</div>
     <div class="eq">k<sub>B</sub> = 0,018 mm/°C</div>
-    <p>Com L<sub>0</sub> = 1 500 mm:</p>
-    <div class="eq">α<sub>B</sub> = ${f('k<sub>B</sub>','L<sub>0</sub>')} = ${f('0,018','1 500')}</div>
+    <p>Com L<sub>0</sub> = 1 500 mm:</p>
+    <div class="eq">α<sub>B</sub> = ${f('k<sub>B</sub>','L<sub>0</sub>')} = ${f('0,018','1 500')}</div>
     <div class="eq">α<sub>B</sub> = 1,2 × 10<sup>−5</sup> °C<sup>−1</sup></div>
     <p>Se o eixo vertical mostrasse ΔL/L<sub>0</sub> (a dilatação relativa, sem unidade), a inclinação seria o próprio α. É assim que os laboratórios costumam apresentar a dilatação dos materiais.</p>`],
   warn: erros([
@@ -243,20 +243,20 @@ const QL7 = [
 },
 {
   src:'Inédita', nivel:'intermediário',
-  text:`Um caminhão-tanque descarrega 20 000 L de gasolina a 32 °C no tanque subterrâneo de um posto, onde ela esfria até 22 °C. Considere o coeficiente de dilatação volumétrica da gasolina γ = 1,0 × 10<sup>−3</sup> °C<sup>−1</sup> e despreze a dilatação do tanque. Em quantos litros o volume da gasolina diminui?`,
-  opts:['67 L','200 L','440 L','600 L','19 800 L'], ans:1,
+  text:`Um caminhão-tanque descarrega 20 000 L de gasolina a 32 °C no tanque subterrâneo de um posto, onde ela esfria até 22 °C. Considere o coeficiente de dilatação volumétrica da gasolina γ = 1,0 × 10<sup>−3</sup> °C<sup>−1</sup> e despreze a dilatação do tanque. Em quantos litros o volume da gasolina diminui?`,
+  opts:['67 L','200 L','440 L','600 L','19 800 L'], ans:1,
   hint:'O coeficiente dado é o linear ou o volumétrico? Qual é a variação de temperatura da gasolina? E a pergunta é o volume final ou quanto ele mudou?',
   steps:[
-    ['Dados', `<div class="eq">V<sub>0</sub> = 20 000 L</div><div class="eq">ΔT = 22 − 32 = −10 °C</div><p>O γ dado já é o volumétrico: entra direto na fórmula.</p>`],
-    ['Variação de volume', `<div class="eq">ΔV = V<sub>0</sub> · γ · ΔT</div><p>Primeiro, V<sub>0</sub> · γ:</p><div class="eq">20 000 · 0,001 = 20</div><div class="eq">ΔV = 20 · (−10)</div><div class="eq">ΔV = −200 L</div>`],
-    ['Resposta', `<p>O sinal negativo indica redução: o volume diminui <span class="hl">200 L</span> e fica com 19 800 L.</p>`],
+    ['Dados', `<div class="eq">V<sub>0</sub> = 20 000 L</div><div class="eq">ΔT = 22 − 32 = −10 °C</div><p>O γ dado já é o volumétrico: entra direto na fórmula.</p>`],
+    ['Variação de volume', `<div class="eq">ΔV = V<sub>0</sub> · γ · ΔT</div><p>Primeiro, V<sub>0</sub> · γ:</p><div class="eq">20 000 · 0,001 = 20</div><div class="eq">ΔV = 20 · (−10)</div><div class="eq">ΔV = −200 L</div>`],
+    ['Resposta', `<p>O sinal negativo indica redução: o volume diminui <span class="hl">200 L</span> e fica com 19 800 L.</p>`],
   ],
   alt:'É por isso que comprar combustível mais quente não é vantagem: o litro medido na bomba contém um pouco menos de massa de gasolina, e é a massa que o motor queima.',
   warn: erros([
     ['67 L:', 'dividiu γ por 3, como se fosse preciso passar do coeficiente volumétrico para o linear.'],
     ['440 L:', 'usou a temperatura final (22 °C) no lugar da variação (10 °C).'],
     ['600 L:', 'multiplicou γ por 3, mas o coeficiente dado já é o volumétrico.'],
-    ['19 800 L:', 'é o volume final, não quanto o volume diminuiu.'],
+    ['19 800 L:', 'é o volume final, não quanto o volume diminuiu.'],
   ]),
   mod:'Inédita, inspirada no ENEM 2009 (compra de combustível em horários quentes). Descritor D2/D4 (dilatação volumétrica de líquidos). Formato ENEM enxuto. γ da gasolina aproximado (≈ 1 × 10⁻³ °C⁻¹).'
 },
@@ -293,7 +293,7 @@ const QL7 = [
   opts:['0,54 mm','0,86 mm','1,08 mm','1,19 mm','5,40 mm'], ans:0,
   hint:'No frio, só a moldura encolhe? Se o vidro também encolhe, o que exatamente a folga precisa compensar?',
   steps:[
-    ['Dados', `<div class="eq">L<sub>0</sub> = 1,2 m</div><div class="eq">ΔT = 0 − 30 = −30 °C</div><p>Os dois materiais encolhem; o alumínio, de α maior, encolhe mais. Para a conta sair direto em milímetros, use 1 m = 1 000 mm:</p><p>Como 2,4 × 10<sup>−5</sup> · 1 000 = 0,024, cada metro de alumínio muda 0,024 mm por grau; o de vidro, 0,009 mm.</p>`],
+    ['Dados', `<div class="eq">L<sub>0</sub> = 1,2 m</div><div class="eq">ΔT = 0 − 30 = −30 °C</div><p>Os dois materiais encolhem; o alumínio, de α maior, encolhe mais. Para a conta sair direto em milímetros, use 1 m = 1 000 mm:</p><p>Como 2,4 × 10<sup>−5</sup> · 1 000 = 0,024, cada metro de alumínio muda 0,024 mm por grau; o de vidro, 0,009 mm.</p>`],
     ['Quanto cada um encolhe', `<p>Moldura:</p><div class="eq">ΔL = 1,2 · 0,024 · 30</div><div class="eq">ΔL = 0,864 mm</div><p>Vidro:</p><div class="eq">ΔL = 1,2 · 0,009 · 30</div><div class="eq">ΔL = 0,324 mm</div>`],
     ['A folga', `<p>A folga tem de cobrir só o quanto a moldura encolhe a mais que o vidro:</p><div class="eq">0,864 − 0,324</div><div class="eq">= 0,54 mm</div><p>Folga mínima: <span class="hl">0,54 mm</span>.</p>`],
   ],
